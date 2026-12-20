@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 视锥体球包围盒可见性裁剪器，校验视锥近远平面与球半径非负并执行全平面有向距离剔除。",
+  "domain": "球心深度、球半径(-1..10)与视锥边界共 24 组视锥裁剪验证。",
+  "mutant": [
+    "    let vis = (req.z + req.radius >= req.near_z) && (req.z - req.radius <= req.far_z) && (abs(req.x) <= half_x + req.radius);",
+    "    let vis = (req.z >= req.near_z) && (req.z <= req.far_z) && (abs(req.x) <= half_x);"
+  ]
+}
