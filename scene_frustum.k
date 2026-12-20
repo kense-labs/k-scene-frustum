@@ -1,7 +1,7 @@
 namespace scene_frustum;
 
 import std;
-import .internal.core;
+import .internal.scene_frustum_core;
 
 struct FrustumQuery {
     near_z:      i64 = 10,
@@ -32,7 +32,7 @@ fn visible(req: FrustumQuery&) -> FrustumResult {
     if req.radius < 0 {
         return FrustumResult { ok: false, rc: 2, .. };
     }
-    let half_x = core::frustum_half_width(req.z, req.slope_milli);
+    let half_x = scene_frustum_core::frustum_half_width(req.z, req.slope_milli);
     let vis = (req.z + req.radius >= req.near_z) && (req.z - req.radius <= req.far_z) && (abs(req.x) <= half_x + req.radius);
     return FrustumResult { ok: true, rc: 0, is_visible: vis };
 }

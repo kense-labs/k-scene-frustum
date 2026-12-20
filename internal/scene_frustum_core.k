@@ -1,4 +1,4 @@
-namespace core;
+namespace scene_frustum_core;
 
 import std;
 
