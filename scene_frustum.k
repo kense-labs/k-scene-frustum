@@ -18,14 +18,14 @@ struct FrustumResult {
     is_visible: bool = false,
 }
 
-fn frustum_diagnostic(rc: i64) -> const u8[:] {
+inline fn frustum_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_frustum_planes"; }
     if rc == 2 { return "negative_sphere_radius"; }
     return "unknown_error";
 }
 
-fn visible(req: FrustumQuery&) -> FrustumResult {
+inline fn visible(req: FrustumQuery&) -> FrustumResult {
     if req.near_z <= 0 || req.far_z <= req.near_z || req.slope_milli <= 0 {
         return FrustumResult { ok: false, rc: 1, .. };
     }
